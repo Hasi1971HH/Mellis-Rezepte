@@ -13,5 +13,3 @@ uploads/
 Thumbs.db
 *.log
 
-# Einmaliger Installer (nach Setup löschen)
-install.php
