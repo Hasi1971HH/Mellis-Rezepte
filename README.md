@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mellis Rezepte 🍳
 
-## Getting Started
+Persönliche Rezeptsammlung – mobile-first, für iPhone optimiert.
 
-First, run the development server:
+## Dateien per FTP hochladen
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Lade **alle Dateien** per FTP auf deinen Webspace hoch (in das öffentliche Verzeichnis, meist `public_html/` oder `www/`).
+
+**Ausnahmen – diese Dateien NICHT hochladen:**
+- `.git/` (Git-Ordner)
+- `uploads/` (wird automatisch erstellt)
+
+## Einrichtung (einmalig)
+
+### 1. config.php erstellen
+
+Kopiere `config.example.php` → benenne sie um in `config.php`.  
+Trage deine echten Zugangsdaten ein:
+
+```php
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'deine_datenbank');
+define('DB_USER', 'dein_benutzer');
+define('DB_PASS', 'dein_passwort');
+define('APP_PASSWORD', 'passwort-fuer-melli');
+define('OPENROUTER_API_KEY', 'sk-or-...');
+define('APP_URL', 'https://deine-domain.de');
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Datenbank anlegen
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Rufe im Browser auf: `https://deine-domain.de/install.php`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Die Seite legt alle Tabellen automatisch an. Danach:  
+➡️ **`install.php` vom Server löschen!**
 
-## Learn More
+### 3. icons/ Ordner
 
-To learn more about Next.js, take a look at the following resources:
+Lege zwei Bilder im Ordner `icons/` ab:
+- `icon-192.png` (192×192 px) – App-Icon
+- `icon-512.png` (512×512 px) – App-Icon groß
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Du kannst ein Kochsymbol-Emoji als Icon verwenden oder eines erstellen.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 4. Fertig!
 
-## Deploy on Vercel
+Öffne die Seite im iPhone-Safari → Teilen → "Zum Home-Bildschirm" → App-Icon erscheint.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Funktionen
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Funktion | Beschreibung |
+|---|---|
+| Rezeptübersicht | Alle Rezepte mit Suche und Kategorie-Filter |
+| Rezept ansehen | Checkliste für Zutaten, Schritte zum Antippen |
+| Neues Rezept | Manuell oder per Foto (KI erkennt das Rezept) |
+| KI-Titelbild | Automatisch passendes Foto per KI generieren |
+| Drucken / PDF | Druckfreundliche Ansicht → als PDF speichern |
+| Login | Nur mit Passwort können Rezepte bearbeitet werden |
+
+## Voraussetzungen Webserver
+
+- PHP 7.4 oder höher
+- PHP-Erweiterungen: `pdo_mysql`, `gd`, `curl`
+- MySQL / MariaDB Datenbank

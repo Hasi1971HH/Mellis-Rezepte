@@ -2,7 +2,7 @@
   "name": "Mellis Rezepte",
   "short_name": "Rezepte",
   "description": "Mellis persönliche Rezeptsammlung",
-  "start_url": "/",
+  "start_url": "/index.php",
   "display": "standalone",
   "background_color": "#fafaf8",
   "theme_color": "#c2440e",
@@ -16,13 +16,8 @@
     {
       "src": "/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
-    },
-    {
-      "src": "/icons/icon-512.png",
-      "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
